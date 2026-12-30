@@ -104,8 +104,12 @@ python manage.py test
 The following results were observed during development:
 
 - Django system check completed without issues.
-- 10 event tests passed after search and filtering were added.
-- 20 total project tests passed in the latest full test run.
+- 10 event tests passed.
+- 12 registration tests passed.
+- 22 total project tests passed in the latest full test run.
+- Latest full test execution completed in approximately 229 seconds.
+- Git working tree was clean and the local main branch was synchronized with the GitHub repository.
+- GitHub Actions workflow was added, but its execution remained queued and has not yet been verified.
 
 ## 10. Development Notes
 
@@ -114,11 +118,12 @@ The following results were observed during development:
 - Business logic was kept in service modules.
 - Tests were executed after important changes.
 - Errors discovered during development were corrected and tested again.
+- Git was used for version control.
+- The project source code was uploaded to GitHub.
 
 ## 11. Future Improvements
 
-- Add more tests for all business rules.
-- Add concurrent registration tests.
-- Complete administrative features.
-- Configure GitHub Actions.
+- Add more tests for edge cases and concurrent registrations.
+- Expand administrative features.
+- Verify and troubleshoot GitHub Actions execution.
 - Prepare sample data and deployment instructions.
