@@ -1,0 +1,65 @@
+ <!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <title>مدیریت رویدادها</title>
+</head>
+<body>
+
+    <h1>مدیریت رویدادهای من</h1>
+
+    {% if messages %}
+        {% for message in messages %}
+            <p>{{ message }}</p>
+        {% endfor %}
+    {% endif %}
+
+    {% if events %}
+
+        {% for event in events %}
+
+            <div>
+                <h2>{{ event.title }}</h2>
+
+                <p>زمان برگزاری: {{ event.start_time }}</p>
+
+                <p>ظرفیت: {{ event.capacity }} نفر</p>
+
+                {% if event.is_cancelled %}
+                    <p>وضعیت: لغو شده</p>
+                {% else %}
+                    <p>وضعیت: فعال</p>
+
+                    <a href="{% url 'edit_event' event.id %}">
+                        ویرایش رویداد
+                    </a>
+
+                    <form method="post" action="{% url 'cancel_event' event.id %}">
+                        {% csrf_token %}
+                        <button type="submit">لغو رویداد</button>
+                    </form>
+                {% endif %}
+
+                <br>
+
+                <a href="{% url 'event_participants' event.id %}">
+                    مشاهده شرکت‌کنندگان
+                </a>
+
+                <hr>
+            </div>
+
+        {% endfor %}
+
+    {% else %}
+
+        <p>هنوز هیچ رویدادی ایجاد نکرده‌اید.</p>
+
+    {% endif %}
+
+    <br>
+
+    <a href="/">بازگشت به صفحه اصلی</a>
+
+</body>
+</html>

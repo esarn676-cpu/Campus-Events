@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <title>شرکت‌کنندگان رویداد</title>
+</head>
+<body>
+
+    <h1>شرکت‌کنندگان رویداد</h1>
+
+    <h2>{{ event.title }}</h2>
+
+    {% if registrations %}
+
+        <table border="1" cellpadding="8">
+
+            <tr>
+                <th>ردیف</th>
+                <th>نام کاربری دانشجو</th>
+                <th>وضعیت ثبت‌نام</th>
+                <th>تاریخ ثبت‌نام</th>
+            </tr>
+
+            {% for registration in registrations %}
+
+                <tr>
+                    <td>{{ forloop.counter }}</td>
+
+                    <td>{{ registration.student.username }}</td>
+
+                    <td>{{ registration.get_status_display }}</td>
+
+                    <td>{{ registration.registered_at }}</td>
+                </tr>
+
+            {% endfor %}
+
+        </table>
+
+    {% else %}
+
+        <p>هنوز هیچ دانشجویی در این رویداد ثبت‌نام نکرده است.</p>
+
+    {% endif %}
+
+    <br>
+
+    <a href="{% url 'organizer_events' %}">
+        بازگشت به مدیریت رویدادها
+    </a>
+
+</body>
+</html>

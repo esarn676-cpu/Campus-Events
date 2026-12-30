@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <title>رویدادهای من</title>
+</head>
+<body>
+
+    <h1>رویدادهای من</h1>
+
+    {% if messages %}
+        {% for message in messages %}
+            <p>{{ message }}</p>
+        {% endfor %}
+    {% endif %}
+
+    {% if registrations %}
+        {% for registration in registrations %}
+
+            <hr>
+
+            <h2>{{ registration.event.title }}</h2>
+
+            <p>زمان برگزاری: {{ registration.event.start_time }}</p>
+
+            <p>وضعیت ثبت‌نام: {{ registration.get_status_display }}</p>
+
+            {% if registration.status != 'CANCELLED' and registration.event.start_time > now %}
+                <form method="post" action="{% url 'cancel_registration' registration.id %}">
+                    {% csrf_token %}
+                    <button type="submit">لغو ثبت‌نام</button>
+                </form>
+            {% endif %}
+
+        {% endfor %}
+    {% else %}
+        <p>هنوز در هیچ رویدادی ثبت‌نام نکرده‌اید.</p>
+    {% endif %}
+
+    <br>
+    <a href="/">بازگشت به صفحه اصلی</a>
+
+</body>
+</html>

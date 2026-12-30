@@ -1,0 +1,44 @@
+<WritingBlock id="62841" variant="standard"><!DOCTYPE html>
+
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <title>جزئیات رویداد</title>
+</head>
+<body>
+
+
+<h1>جزئیات رویداد</h1>
+
+<h2>{{ event.title }}</h2>
+
+<p>توضیحات: {{ event.description }}</p>
+<p>دسته‌بندی: {{ event.category }}</p>
+<p>مکان: {{ event.location }}</p>
+<p>زمان برگزاری: {{ event.start_time }}</p>
+<p>ظرفیت: {{ event.capacity }} نفر</p>
+
+{% if messages %}
+{% for message in messages %}
+<p>{{ message }}</p>
+{% endfor %}
+{% endif %}
+
+{% if user.is_authenticated and user.role == 'STUDENT' %}
+<h3>ثبت‌نام در رویداد</h3>
+
+<form method="post" action="{% url 'register' event.id %}">
+{% csrf_token %}
+<button type="submit">ثبت‌نام</button>
+</form>
+
+{% elif not user.is_authenticated %}
+<p>برای ثبت‌نام ابتدا وارد حساب کاربری خود شوید.</p>
+<a href="{% url 'login' %}">ورود به حساب کاربری</a>
+{% endif %}
+
+<br>
+<a href="/">بازگشت به صفحه اصلی</a>
+
+</body>
+</html></WritingBlock>
