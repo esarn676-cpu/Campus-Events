@@ -1,65 +1,630 @@
- <!DOCTYPE html>
+
+<!DOCTYPE html>
 <html lang="fa" dir="rtl">
+
 <head>
     <meta charset="UTF-8">
-    <title>مدیریت رویدادها</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>مدیریت رویدادها | Campus Events</title>
+
+    <link
+        href="https://cdn.jsdelivr.net/gh/rastikerdar/vazirmatn@v33.003/Vazirmatn-font-face.css"
+        rel="stylesheet"
+    >
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body, button {
+            font-family: "Vazirmatn", Tahoma, sans-serif;
+        }
+
+        body {
+            background: #f4f6fa;
+            color: #243247;
+            line-height: 2;
+        }
+
+        a {
+            text-decoration: none;
+        }
+
+        .navbar {
+            background: #172b4d;
+            color: white;
+            padding: 17px 7%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 15px;
+            flex-wrap: wrap;
+            box-shadow: 0 4px 18px rgba(0,0,0,0.12);
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-size: 18px;
+            font-weight: bold;
+        }
+
+        .brand-icon {
+            width: 45px;
+            height: 45px;
+            border-radius: 13px;
+            background: #d9ad62;
+            color: #172b4d;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 23px;
+        }
+
+        .brand small {
+            display: block;
+            color: #c7d2e2;
+            font-size: 11px;
+            font-weight: normal;
+        }
+
+        .nav-actions {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .nav-link {
+            color: white;
+            background: rgba(255,255,255,0.12);
+            padding: 9px 16px;
+            border-radius: 9px;
+            font-size: 13px;
+        }
+
+        .create-link {
+            color: #172b4d;
+            background: #d9ad62;
+            padding: 9px 16px;
+            border-radius: 9px;
+            font-size: 13px;
+            font-weight: bold;
+        }
+
+        .hero {
+            background: linear-gradient(120deg, #172b4d, #294c75);
+            color: white;
+            padding: 40px 7%;
+        }
+
+        .hero-content {
+            max-width: 1100px;
+            margin: auto;
+        }
+
+        .hero-label {
+            display: inline-block;
+            background: rgba(217,173,98,0.18);
+            color: #f2d49e;
+            padding: 5px 15px;
+            border-radius: 25px;
+            font-size: 12px;
+            margin-bottom: 10px;
+        }
+
+        .hero h1 {
+            font-size: 27px;
+            margin-bottom: 5px;
+        }
+
+        .hero p {
+            color: #d6e0ed;
+            font-size: 13px;
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: 35px auto;
+            padding: 0 22px;
+        }
+
+        .messages {
+            margin-bottom: 25px;
+        }
+
+        .message {
+            padding: 12px 16px;
+            border-radius: 10px;
+            margin-bottom: 10px;
+            font-size: 13px;
+        }
+
+        .message.success {
+            background: #e8f6ed;
+            color: #217344;
+        }
+
+        .message.error {
+            background: #fff0ef;
+            color: #a33b35;
+        }
+
+        .message.warning {
+            background: #fff4dc;
+            color: #94651b;
+        }
+
+        .message.info {
+            background: #edf4fc;
+            color: #35577e;
+        }
+
+        .summary-card {
+            background: white;
+            border: 1px solid #e8ebf1;
+            border-radius: 15px;
+            padding: 20px 24px;
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            margin-bottom: 30px;
+            box-shadow: 0 5px 18px rgba(30,50,80,0.04);
+        }
+
+        .summary-icon {
+            width: 52px;
+            height: 52px;
+            border-radius: 13px;
+            background: #edf2f8;
+            color: #35577e;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 23px;
+        }
+
+        .summary-card strong {
+            display: block;
+            color: #172b4d;
+            font-size: 23px;
+            line-height: 1.5;
+        }
+
+        .summary-card span {
+            color: #8290a3;
+            font-size: 12px;
+        }
+
+        .section-title {
+            color: #172b4d;
+            font-size: 20px;
+            margin-bottom: 18px;
+        }
+
+        .event-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 20px;
+        }
+
+        .event-card {
+            background: white;
+            border: 1px solid #e8ebf1;
+            border-radius: 16px;
+            padding: 23px;
+            box-shadow: 0 5px 20px rgba(30,50,80,0.045);
+            transition: 0.25s;
+        }
+
+        .event-card:hover {
+            transform: translateY(-4px);
+            border-color: #d9ad62;
+            box-shadow: 0 12px 25px rgba(30,50,80,0.09);
+        }
+
+        .card-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-bottom: 16px;
+        }
+
+        .event-number {
+            color: #96a1b0;
+            font-size: 11px;
+        }
+
+        .status {
+            display: inline-block;
+            padding: 5px 13px;
+            border-radius: 25px;
+            font-size: 11px;
+            font-weight: bold;
+        }
+
+        .status-active {
+            color: #217344;
+            background: #e8f6ed;
+        }
+
+        .status-cancelled {
+            color: #a33b35;
+            background: #fff0ef;
+        }
+
+        .event-card h2 {
+            font-size: 18px;
+            color: #172b4d;
+            margin-bottom: 17px;
+        }
+
+        .event-info {
+            background: #f7f9fc;
+            border-radius: 11px;
+            padding: 14px 15px;
+            margin-bottom: 18px;
+        }
+
+        .info-row {
+            display: flex;
+            gap: 8px;
+            align-items: flex-start;
+            color: #748196;
+            font-size: 12px;
+            margin-bottom: 7px;
+        }
+
+        .info-row:last-child {
+            margin-bottom: 0;
+        }
+
+        .info-row strong {
+            color: #34445c;
+        }
+
+        .card-actions {
+            border-top: 1px solid #edf0f4;
+            padding-top: 16px;
+            display: flex;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 9px;
+        }
+
+        .action-link {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 9px 13px;
+            border-radius: 9px;
+            font-size: 12px;
+            font-weight: bold;
+            transition: 0.2s;
+        }
+
+        .participants-link {
+            color: #35577e;
+            background: #edf2f8;
+        }
+
+        .edit-link {
+            color: #89651c;
+            background: #fff4dc;
+        }
+
+        .cancel-form {
+            margin: 0;
+        }
+
+        .cancel-button {
+            border: none;
+            border-radius: 9px;
+            padding: 9px 13px;
+            background: #fff0ef;
+            color: #a33b35;
+            font-size: 12px;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        .participants-link:hover,
+        .edit-link:hover,
+        .cancel-button:hover {
+            opacity: 0.78;
+            transform: translateY(-1px);
+        }
+
+        .empty-state {
+            background: white;
+            border: 1px solid #e8ebf1;
+            border-radius: 17px;
+            padding: 55px 20px;
+            text-align: center;
+        }
+
+        .empty-icon {
+            font-size: 45px;
+            margin-bottom: 12px;
+        }
+
+        .empty-state h2 {
+            color: #172b4d;
+            font-size: 20px;
+            margin-bottom: 8px;
+        }
+
+        .empty-state p {
+            color: #8290a3;
+            font-size: 13px;
+            margin-bottom: 20px;
+        }
+
+        .primary-button {
+            display: inline-block;
+            background: #172b4d;
+            color: white;
+            padding: 11px 21px;
+            border-radius: 9px;
+            font-size: 13px;
+        }
+
+        .primary-button:hover {
+            background: #294c75;
+        }
+
+        .footer {
+            margin-top: 60px;
+            background: #172b4d;
+            color: #c7d2e2;
+            text-align: center;
+            padding: 23px;
+            font-size: 12px;
+        }
+
+        @media (max-width: 750px) {
+            .event-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .navbar {
+                padding: 15px 5%;
+            }
+
+            .hero {
+                padding: 30px 6%;
+            }
+
+            .hero h1 {
+                font-size: 23px;
+            }
+
+            .container {
+                margin-top: 25px;
+            }
+        }
+    </style>
 </head>
+
 <body>
 
-    <h1>مدیریت رویدادهای من</h1>
+    <header class="navbar">
 
-    {% if messages %}
-        {% for message in messages %}
-            <p>{{ message }}</p>
-        {% endfor %}
-    {% endif %}
-
-    {% if events %}
-
-        {% for event in events %}
+        <div class="brand">
+            <div class="brand-icon">✦</div>
 
             <div>
-                <h2>{{ event.title }}</h2>
+                رویدادهای دانشگاه
+                <small>Campus Events</small>
+            </div>
+        </div>
 
-                <p>زمان برگزاری: {{ event.start_time }}</p>
+        <nav class="nav-actions">
 
-                <p>ظرفیت: {{ event.capacity }} نفر</p>
+            <a class="create-link" href="{% url 'create_event' %}">
+                + ایجاد رویداد جدید
+            </a>
 
-                {% if event.is_cancelled %}
-                    <p>وضعیت: لغو شده</p>
-                {% else %}
-                    <p>وضعیت: فعال</p>
+            <a class="nav-link" href="{% url 'event_list' %}">
+                صفحه اصلی
+            </a>
 
-                    <a href="{% url 'edit_event' event.id %}">
-                        ویرایش رویداد
-                    </a>
+        </nav>
 
-                    <form method="post" action="{% url 'cancel_event' event.id %}">
-                        {% csrf_token %}
-                        <button type="submit">لغو رویداد</button>
-                    </form>
-                {% endif %}
+    </header>
 
-                <br>
 
-                <a href="{% url 'event_participants' event.id %}">
-                    مشاهده شرکت‌کنندگان
-                </a>
+    <section class="hero">
 
-                <hr>
+        <div class="hero-content">
+
+            <span class="hero-label">
+                پنل برگزارکننده
+            </span>
+
+            <h1>مدیریت رویدادهای من</h1>
+
+            <p>
+                در این بخش می‌توانید رویدادهای خود را ایجاد، ویرایش و مدیریت کنید.
+            </p>
+
+        </div>
+
+    </section>
+
+
+    <main class="container">
+
+        {% if messages %}
+
+            <div class="messages">
+
+                {% for message in messages %}
+
+                    <div class="message {{ message.tags }}">
+                        {{ message }}
+                    </div>
+
+                {% endfor %}
+
             </div>
 
-        {% endfor %}
+        {% endif %}
 
-    {% else %}
 
-        <p>هنوز هیچ رویدادی ایجاد نکرده‌اید.</p>
+        <div class="summary-card">
 
-    {% endif %}
+            <div class="summary-icon">▣</div>
 
-    <br>
+            <div>
+                <strong>{{ events|length }}</strong>
+                <span>تعداد کل رویدادهای ایجادشده</span>
+            </div>
 
-    <a href="/">بازگشت به صفحه اصلی</a>
+        </div>
+
+
+        <h2 class="section-title">
+            فهرست رویدادهای من
+        </h2>
+
+
+        {% if events %}
+
+            <section class="event-grid">
+
+                {% for event in events %}
+
+                    <article class="event-card">
+
+                        <div class="card-top">
+
+                            <span class="event-number">
+                                رویداد شماره {{ forloop.counter }}
+                            </span>
+
+                            {% if event.is_cancelled %}
+
+                                <span class="status status-cancelled">
+                                    ✕ لغوشده
+                                </span>
+
+                            {% else %}
+
+                                <span class="status status-active">
+                                    ✓ فعال
+                                </span>
+
+                            {% endif %}
+
+                        </div>
+
+
+                        <h2>
+                            {{ event.title }}
+                        </h2>
+
+
+                        <div class="event-info">
+
+                            <div class="info-row">
+                                <span>📅</span>
+                                <div>
+                                    <strong>زمان برگزاری:</strong>
+                                    {{ event.start_time }}
+                                </div>
+                            </div>
+
+                            <div class="info-row">
+                                <span>📍</span>
+                                <div>
+                                    <strong>مکان:</strong>
+                                    {{ event.location }}
+                                </div>
+                            </div>
+
+                            <div class="info-row">
+                                <span>👥</span>
+                                <div>
+                                    <strong>ظرفیت:</strong>
+                                    {{ event.capacity }} نفر
+                                </div>
+                            </div>
+
+                        </div>
+
+
+                        <div class="card-actions">
+
+                            <a class="action-link participants-link"
+                               href="{% url 'event_participants' event.id %}">
+                                مشاهده شرکت‌کنندگان
+                            </a>
+
+                            <!-- ویرایش برای رویدادهای فعال و لغوشده فعال است -->
+                            <a class="action-link edit-link"
+                               href="{% url 'edit_event' event.id %}">
+                                ویرایش رویداد
+                            </a>
+
+                            <!-- لغو فقط برای رویدادهای فعال نمایش داده می‌شود -->
+                            {% if not event.is_cancelled %}
+
+                                <form class="cancel-form"
+                                      method="post"
+                                      action="{% url 'cancel_event' event.id %}">
+
+                                    {% csrf_token %}
+
+                                    <button class="cancel-button" type="submit">
+                                        لغو رویداد
+                                    </button>
+
+                                </form>
+
+                            {% endif %}
+
+                        </div>
+
+                    </article>
+
+                {% endfor %}
+
+            </section>
+
+        {% else %}
+
+            <section class="empty-state">
+
+                <div class="empty-icon">📅</div>
+
+                <h2>هنوز رویدادی ایجاد نکرده‌اید!</h2>
+
+                <p>
+                    برای شروع، اولین رویداد دانشگاهی خود را ایجاد کنید.
+                </p>
+
+                <a class="primary-button" href="{% url 'create_event' %}">
+                    ایجاد اولین رویداد
+                </a>
+
+            </section>
+
+        {% endif %}
+
+    </main>
+
+
+    <footer class="footer">
+        سامانه مدیریت رویدادهای دانشگاه | Campus Events
+    </footer>
 
 </body>
 </html>

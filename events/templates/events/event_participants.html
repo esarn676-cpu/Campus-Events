@@ -1,53 +1,542 @@
+
 <!DOCTYPE html>
 <html lang="fa" dir="rtl">
+
 <head>
     <meta charset="UTF-8">
-    <title>شرکت‌کنندگان رویداد</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>شرکت‌کنندگان رویداد | Campus Events</title>
+
+    <link
+        href="https://cdn.jsdelivr.net/gh/rastikerdar/vazirmatn@v33.003/Vazirmatn-font-face.css"
+        rel="stylesheet"
+    >
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body, button {
+            font-family: "Vazirmatn", Tahoma, sans-serif;
+        }
+
+        body {
+            background: #f4f6fa;
+            color: #243247;
+            line-height: 2;
+        }
+
+        a {
+            text-decoration: none;
+        }
+
+        .navbar {
+            background: #172b4d;
+            color: white;
+            padding: 17px 7%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 15px;
+            flex-wrap: wrap;
+            box-shadow: 0 4px 18px rgba(0,0,0,0.12);
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-size: 18px;
+            font-weight: bold;
+        }
+
+        .brand-icon {
+            width: 45px;
+            height: 45px;
+            border-radius: 13px;
+            background: #d9ad62;
+            color: #172b4d;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 23px;
+        }
+
+        .brand small {
+            display: block;
+            color: #c7d2e2;
+            font-size: 11px;
+            font-weight: normal;
+        }
+
+        .nav-link {
+            color: white;
+            background: rgba(255,255,255,0.12);
+            padding: 9px 16px;
+            border-radius: 9px;
+            font-size: 13px;
+        }
+
+        .hero {
+            background: linear-gradient(120deg, #172b4d, #294c75);
+            color: white;
+            padding: 38px 7%;
+        }
+
+        .hero-content {
+            max-width: 1100px;
+            margin: auto;
+        }
+
+        .hero-label {
+            display: inline-block;
+            background: rgba(217,173,98,0.18);
+            color: #f2d49e;
+            padding: 5px 15px;
+            border-radius: 25px;
+            font-size: 12px;
+            margin-bottom: 10px;
+        }
+
+        .hero h1 {
+            font-size: 27px;
+            margin-bottom: 5px;
+        }
+
+        .hero p {
+            color: #d6e0ed;
+            font-size: 13px;
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: 35px auto;
+            padding: 0 22px;
+        }
+
+        .event-summary {
+            background: white;
+            border: 1px solid #e8ebf1;
+            border-radius: 16px;
+            padding: 23px;
+            margin-bottom: 25px;
+            box-shadow: 0 5px 18px rgba(30,50,80,0.04);
+        }
+
+        .event-summary h2 {
+            color: #172b4d;
+            font-size: 20px;
+            margin-bottom: 15px;
+        }
+
+        .summary-info {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 12px;
+        }
+
+        .summary-item {
+            background: #f7f9fc;
+            border-radius: 11px;
+            padding: 12px 15px;
+        }
+
+        .summary-item span {
+            display: block;
+            color: #8290a3;
+            font-size: 11px;
+        }
+
+        .summary-item strong {
+            color: #34445c;
+            font-size: 13px;
+        }
+
+        .count-card {
+            background: white;
+            border: 1px solid #e8ebf1;
+            border-radius: 15px;
+            padding: 19px 23px;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 28px;
+            box-shadow: 0 5px 18px rgba(30,50,80,0.04);
+        }
+
+        .count-icon {
+            width: 52px;
+            height: 52px;
+            background: #edf2f8;
+            color: #35577e;
+            border-radius: 13px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 23px;
+        }
+
+        .count-card strong {
+            display: block;
+            color: #172b4d;
+            font-size: 23px;
+            line-height: 1.5;
+        }
+
+        .count-card span {
+            color: #8290a3;
+            font-size: 12px;
+        }
+
+        .section-title {
+            color: #172b4d;
+            font-size: 20px;
+            margin-bottom: 17px;
+        }
+
+        .table-card {
+            background: white;
+            border: 1px solid #e8ebf1;
+            border-radius: 16px;
+            overflow: hidden;
+            box-shadow: 0 5px 20px rgba(30,50,80,0.045);
+        }
+
+        .table-wrapper {
+            width: 100%;
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            min-width: 620px;
+        }
+
+        thead {
+            background: #172b4d;
+            color: white;
+        }
+
+        th {
+            padding: 17px 15px;
+            text-align: right;
+            font-size: 12px;
+            font-weight: bold;
+            white-space: nowrap;
+        }
+
+        td {
+            padding: 16px 15px;
+            border-bottom: 1px solid #edf0f4;
+            color: #58677c;
+            font-size: 12px;
+        }
+
+        tbody tr {
+            transition: 0.2s;
+        }
+
+        tbody tr:hover {
+            background: #f7f9fc;
+        }
+
+        tbody tr:last-child td {
+            border-bottom: none;
+        }
+
+        .row-number {
+            color: #9aa5b3;
+            font-weight: bold;
+        }
+
+        .student-name {
+            color: #263c5a;
+            font-weight: bold;
+        }
+
+        .status {
+            display: inline-block;
+            padding: 5px 12px;
+            border-radius: 25px;
+            font-size: 11px;
+            font-weight: bold;
+            white-space: nowrap;
+        }
+
+        .status-confirmed {
+            color: #217344;
+            background: #e8f6ed;
+        }
+
+        .status-waiting {
+            color: #94651b;
+            background: #fff4dc;
+        }
+
+        .status-cancelled {
+            color: #a33b35;
+            background: #fff0ef;
+        }
+
+        .empty-state {
+            background: white;
+            border: 1px solid #e8ebf1;
+            border-radius: 17px;
+            padding: 55px 20px;
+            text-align: center;
+        }
+
+        .empty-icon {
+            font-size: 45px;
+            margin-bottom: 12px;
+        }
+
+        .empty-state h2 {
+            color: #172b4d;
+            font-size: 20px;
+            margin-bottom: 8px;
+        }
+
+        .empty-state p {
+            color: #8290a3;
+            font-size: 13px;
+        }
+
+        .back-button {
+            display: inline-block;
+            background: #172b4d;
+            color: white;
+            padding: 11px 20px;
+            border-radius: 9px;
+            font-size: 13px;
+            margin-top: 25px;
+            transition: 0.2s;
+        }
+
+        .back-button:hover {
+            background: #294c75;
+        }
+
+        .footer {
+            margin-top: 60px;
+            background: #172b4d;
+            color: #c7d2e2;
+            text-align: center;
+            padding: 23px;
+            font-size: 12px;
+        }
+
+        @media (max-width: 750px) {
+            .navbar {
+                padding: 15px 5%;
+            }
+
+            .hero {
+                padding: 30px 6%;
+            }
+
+            .hero h1 {
+                font-size: 23px;
+            }
+
+            .summary-info {
+                grid-template-columns: 1fr;
+            }
+
+            .container {
+                margin-top: 25px;
+            }
+        }
+    </style>
 </head>
+
 <body>
 
-    <h1>شرکت‌کنندگان رویداد</h1>
+    <header class="navbar">
 
-    <h2>{{ event.title }}</h2>
+        <div class="brand">
+            <div class="brand-icon">✦</div>
 
-    {% if registrations %}
+            <div>
+                رویدادهای دانشگاه
+                <small>Campus Events</small>
+            </div>
+        </div>
 
-        <table border="1" cellpadding="8">
+        <a class="nav-link" href="{% url 'organizer_events' %}">
+            ← مدیریت رویدادها
+        </a>
 
-            <tr>
-                <th>ردیف</th>
-                <th>نام کاربری دانشجو</th>
-                <th>وضعیت ثبت‌نام</th>
-                <th>تاریخ ثبت‌نام</th>
-            </tr>
+    </header>
 
-            {% for registration in registrations %}
 
-                <tr>
-                    <td>{{ forloop.counter }}</td>
+    <section class="hero">
 
-                    <td>{{ registration.student.username }}</td>
+        <div class="hero-content">
 
-                    <td>{{ registration.get_status_display }}</td>
+            <span class="hero-label">
+                پنل برگزارکننده
+            </span>
 
-                    <td>{{ registration.registered_at }}</td>
-                </tr>
+            <h1>شرکت‌کنندگان رویداد</h1>
 
-            {% endfor %}
+            <p>
+                فهرست دانشجویان ثبت‌نام‌شده و وضعیت حضور آن‌ها را مشاهده کنید.
+            </p>
 
-        </table>
+        </div>
 
-    {% else %}
+    </section>
 
-        <p>هنوز هیچ دانشجویی در این رویداد ثبت‌نام نکرده است.</p>
 
-    {% endif %}
+    <main class="container">
 
-    <br>
+        <section class="event-summary">
 
-    <a href="{% url 'organizer_events' %}">
-        بازگشت به مدیریت رویدادها
-    </a>
+            <h2>{{ event.title }}</h2>
+
+            <div class="summary-info">
+
+                <div class="summary-item">
+                    <span>📍 مکان برگزاری</span>
+                    <strong>{{ event.location }}</strong>
+                </div>
+
+                <div class="summary-item">
+                    <span>📅 زمان برگزاری</span>
+                    <strong>{{ event.start_time }}</strong>
+                </div>
+
+                <div class="summary-item">
+                    <span>👥 ظرفیت رویداد</span>
+                    <strong>{{ event.capacity }} نفر</strong>
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <div class="count-card">
+
+            <div class="count-icon">▣</div>
+
+            <div>
+                <strong>{{ registrations|length }}</strong>
+                <span>تعداد کل سوابق ثبت‌نام این رویداد</span>
+            </div>
+
+        </div>
+
+
+        <h2 class="section-title">
+            فهرست شرکت‌کنندگان
+        </h2>
+
+
+        {% if registrations %}
+
+            <section class="table-card">
+
+                <div class="table-wrapper">
+
+                    <table>
+
+                        <thead>
+                            <tr>
+                                <th>ردیف</th>
+                                <th>نام کاربری دانشجو</th>
+                                <th>وضعیت ثبت‌نام</th>
+                                <th>تاریخ ثبت‌نام</th>
+                            </tr>
+                        </thead>
+
+                        <tbody>
+
+                            {% for registration in registrations %}
+
+                                <tr>
+
+                                    <td class="row-number">
+                                        {{ forloop.counter }}
+                                    </td>
+
+                                    <td class="student-name">
+                                        {{ registration.student.username }}
+                                    </td>
+
+                                    <td>
+
+                                        {% if registration.status == 'CONFIRMED' %}
+
+                                            <span class="status status-confirmed">
+                                                ✓ تأیید شده
+                                            </span>
+
+                                        {% elif registration.status == 'WAITING' %}
+
+                                            <span class="status status-waiting">
+                                                ◷ در صف انتظار
+                                            </span>
+
+                                        {% elif registration.status == 'CANCELLED' %}
+
+                                            <span class="status status-cancelled">
+                                                ✕ لغوشده
+                                            </span>
+
+                                        {% endif %}
+
+                                    </td>
+
+                                    <td>
+                                        {{ registration.registered_at|date:"Y/m/d - H:i" }}
+                                    </td>
+
+                                </tr>
+
+                            {% endfor %}
+
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+            </section>
+
+        {% else %}
+
+            <section class="empty-state">
+
+                <div class="empty-icon">👥</div>
+
+                <h2>هنوز شرکت‌کننده‌ای ثبت‌نام نکرده است!</h2>
+
+                <p>
+                    پس از ثبت‌نام دانشجویان، فهرست آن‌ها در این قسمت نمایش داده می‌شود.
+                </p>
+
+            </section>
+
+        {% endif %}
+
+
+        <a class="back-button" href="{% url 'organizer_events' %}">
+            ← بازگشت به مدیریت رویدادها
+        </a>
+
+    </main>
+
+
+    <footer class="footer">
+        سامانه مدیریت رویدادهای دانشگاه | Campus Events
+    </footer>
 
 </body>
 </html>

@@ -1,24 +1,409 @@
+
 <!DOCTYPE html>
 <html lang="fa" dir="rtl">
+
 <head>
     <meta charset="UTF-8">
-    <title>ایجاد رویداد</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>
+        {% if form.instance.pk %}
+            ویرایش رویداد | Campus Events
+        {% else %}
+            ایجاد رویداد | Campus Events
+        {% endif %}
+    </title>
+
+    <link
+        href="https://cdn.jsdelivr.net/gh/rastikerdar/vazirmatn@v33.003/Vazirmatn-font-face.css"
+        rel="stylesheet"
+    >
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body, input, button, select, textarea {
+            font-family: "Vazirmatn", Tahoma, sans-serif;
+        }
+
+        body {
+            background: #f4f6fa;
+            color: #243247;
+            line-height: 2;
+        }
+
+        a {
+            text-decoration: none;
+        }
+
+        .navbar {
+            background: #172b4d;
+            color: white;
+            padding: 17px 7%;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 15px;
+            flex-wrap: wrap;
+            box-shadow: 0 4px 18px rgba(0,0,0,0.12);
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-size: 18px;
+            font-weight: bold;
+        }
+
+        .brand-icon {
+            width: 45px;
+            height: 45px;
+            border-radius: 13px;
+            background: #d9ad62;
+            color: #172b4d;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 23px;
+        }
+
+        .brand small {
+            display: block;
+            color: #c7d2e2;
+            font-size: 11px;
+            font-weight: normal;
+        }
+
+        .home-link {
+            color: white;
+            background: rgba(255,255,255,0.12);
+            padding: 9px 16px;
+            border-radius: 9px;
+            font-size: 13px;
+        }
+
+        .hero {
+            background: linear-gradient(120deg, #172b4d, #294c75);
+            color: white;
+            padding: 38px 7%;
+        }
+
+        .hero-content {
+            max-width: 850px;
+            margin: auto;
+        }
+
+        .hero-label {
+            display: inline-block;
+            background: rgba(217,173,98,0.18);
+            color: #f2d49e;
+            padding: 5px 15px;
+            border-radius: 25px;
+            font-size: 12px;
+            margin-bottom: 10px;
+        }
+
+        .hero h1 {
+            font-size: 27px;
+            margin-bottom: 5px;
+        }
+
+        .hero p {
+            color: #d6e0ed;
+            font-size: 13px;
+        }
+
+        .container {
+            max-width: 850px;
+            margin: 38px auto;
+            padding: 0 22px;
+        }
+
+        .form-card {
+            background: white;
+            border: 1px solid #e8ebf1;
+            border-radius: 18px;
+            padding: 32px;
+            box-shadow: 0 8px 28px rgba(30,50,80,0.06);
+        }
+
+        .form-heading {
+            margin-bottom: 27px;
+            padding-bottom: 19px;
+            border-bottom: 1px solid #edf0f4;
+        }
+
+        .form-heading h2 {
+            color: #172b4d;
+            font-size: 20px;
+            margin-bottom: 5px;
+        }
+
+        .form-heading p {
+            color: #8290a3;
+            font-size: 12px;
+        }
+
+        form p {
+            margin-bottom: 19px;
+        }
+
+        form label {
+            display: block;
+            color: #34445c;
+            font-size: 13px;
+            font-weight: bold;
+            margin-bottom: 8px;
+        }
+
+        input:not([type="checkbox"]):not([type="radio"]),
+        select,
+        textarea {
+            display: block;
+            width: 100%;
+            padding: 12px 14px;
+            border: 1px solid #dce2eb;
+            border-radius: 10px;
+            background: #f9fafc;
+            color: #34445c;
+            font-size: 13px;
+            outline: none;
+            transition: 0.2s;
+        }
+
+        textarea {
+            min-height: 130px;
+            resize: vertical;
+        }
+
+        input:focus,
+        select:focus,
+        textarea:focus {
+            border-color: #456d9b;
+            background: white;
+            box-shadow: 0 0 0 3px rgba(69,109,155,0.10);
+        }
+
+        input[type="checkbox"],
+        input[type="radio"] {
+            margin-left: 7px;
+        }
+
+        .helptext {
+            display: block;
+            color: #8995a6;
+            font-size: 11px;
+            line-height: 1.9;
+            margin-top: 6px;
+        }
+
+        .errorlist {
+            list-style: none;
+            padding: 9px 12px;
+            margin: 7px 0;
+            border-radius: 9px;
+            background: #fff0ef;
+            color: #b83b35;
+            font-size: 12px;
+        }
+
+        .form-errors {
+            background: #fff0ef;
+            color: #a33b35;
+            padding: 12px 15px;
+            border-radius: 10px;
+            margin-bottom: 20px;
+            font-size: 13px;
+        }
+
+        .form-actions {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            flex-wrap: wrap;
+            margin-top: 28px;
+            padding-top: 22px;
+            border-top: 1px solid #edf0f4;
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 12px 22px;
+            border: none;
+            border-radius: 10px;
+            font-size: 13px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        .btn-primary {
+            background: #172b4d;
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background: #294c75;
+            transform: translateY(-2px);
+        }
+
+        .btn-secondary {
+            background: #edf2f8;
+            color: #35577e;
+        }
+
+        .btn-secondary:hover {
+            background: #dfe8f2;
+        }
+
+        .footer {
+            margin-top: 60px;
+            background: #172b4d;
+            color: #c7d2e2;
+            text-align: center;
+            padding: 23px;
+            font-size: 12px;
+        }
+
+        @media (max-width: 600px) {
+            .navbar {
+                padding: 15px 5%;
+            }
+
+            .hero {
+                padding: 30px 6%;
+            }
+
+            .hero h1 {
+                font-size: 23px;
+            }
+
+            .container {
+                margin-top: 25px;
+            }
+
+            .form-card {
+                padding: 23px 18px;
+            }
+
+            .form-actions {
+                flex-direction: column;
+                align-items: stretch;
+            }
+
+            .form-actions .btn {
+                width: 100%;
+            }
+        }
+    </style>
 </head>
+
 <body>
 
-    <h1>ایجاد رویداد جدید</h1>
+    <header class="navbar">
 
-    <form method="post">
-        {% csrf_token %}
+        <div class="brand">
+            <div class="brand-icon">✦</div>
 
-        {{ form.as_p }}
+            <div>
+                رویدادهای دانشگاه
+                <small>Campus Events</small>
+            </div>
+        </div>
 
-        <button type="submit">ثبت رویداد</button>
-    </form>
+        <a class="home-link" href="{% url 'organizer_events' %}">
+            ← مدیریت رویدادها
+        </a>
 
-    <br>
+    </header>
 
-    <a href="/">بازگشت به صفحه اصلی</a>
+
+    <section class="hero">
+
+        <div class="hero-content">
+
+            <span class="hero-label">
+                پنل برگزارکننده
+            </span>
+
+            {% if form.instance.pk %}
+                <h1>ویرایش رویداد</h1>
+                <p>اطلاعات رویداد خود را به‌روزرسانی کنید.</p>
+            {% else %}
+                <h1>ایجاد رویداد جدید</h1>
+                <p>اطلاعات برنامه جدید دانشگاه را وارد کنید.</p>
+            {% endif %}
+
+        </div>
+
+    </section>
+
+
+    <main class="container">
+
+        <section class="form-card">
+
+            <div class="form-heading">
+
+                {% if form.instance.pk %}
+                    <h2>ویرایش اطلاعات رویداد</h2>
+                    <p>پس از اصلاح اطلاعات، تغییرات را ذخیره کنید.</p>
+                {% else %}
+                    <h2>اطلاعات رویداد</h2>
+                    <p>لطفاً تمام فیلدهای موردنیاز را با دقت تکمیل کنید.</p>
+                {% endif %}
+
+            </div>
+
+
+            <form method="post">
+
+                {% csrf_token %}
+
+                {% if form.non_field_errors %}
+                    <div class="form-errors">
+                        {{ form.non_field_errors }}
+                    </div>
+                {% endif %}
+
+                {{ form.as_p }}
+
+                <div class="form-actions">
+
+                    {% if form.instance.pk %}
+                        <button class="btn btn-primary" type="submit">
+                            ذخیره تغییرات
+                        </button>
+                    {% else %}
+                        <button class="btn btn-primary" type="submit">
+                            ثبت رویداد
+                        </button>
+                    {% endif %}
+
+                    <a class="btn btn-secondary"
+                       href="{% url 'organizer_events' %}">
+                        انصراف و بازگشت
+                    </a>
+
+                </div>
+
+            </form>
+
+        </section>
+
+    </main>
+
+
+    <footer class="footer">
+        سامانه مدیریت رویدادهای دانشگاه | Campus Events
+    </footer>
 
 </body>
 </html>
